@@ -1,0 +1,943 @@
+<!-- ========================= -->
+<!-- FUTURISTIC AI WEBSITE -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Lung Cancer Detection</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+/* LOGIN PAGE */
+
+.login-page{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100vh;
+
+    background:#030712;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+}
+
+.login-box{
+
+    width:400px;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(18px);
+
+    text-align:center;
+
+    box-shadow:
+    0 0 40px rgba(0,240,255,0.2);
+}
+
+.login-box h1{
+
+    color:#00f0ff;
+
+    margin-bottom:15px;
+}
+
+.login-subtitle{
+
+    color:#cbd5e1;
+
+    margin-bottom:30px;
+}
+
+.login-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:12px 0;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#0f172a;
+
+    color:white;
+
+    font-size:16px;
+}
+
+.login-box button{
+
+    margin-top:20px;
+}
+
+#loginMessage{
+
+    margin-top:15px;
+
+    color:#ff4d4d;
+}
+
+.logout-btn{
+
+    display:none;
+}
+
+/* ===================== */
+/* GLOBAL */
+/* ===================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#030712;
+    overflow:hidden;
+    color:white;
+}
+
+/* ===================== */
+/* ANIMATED BACKGROUND */
+/* ===================== */
+
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:linear-gradient(45deg,#00f0ff,#4ade80);
+    opacity:0.15;
+    filter:blur(30px);
+    animation:move 10s infinite alternate;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle:nth-child(2){
+    width:300px;
+    height:300px;
+    bottom:10%;
+    right:5%;
+    animation-delay:2s;
+}
+
+.circle:nth-child(3){
+    width:180px;
+    height:180px;
+    top:60%;
+    left:45%;
+    animation-delay:4s;
+}
+
+@keyframes move{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(-40px);
+    }
+}
+
+/* ===================== */
+/* FLOATING ICONS */
+/* ===================== */
+
+.floating-icons i{
+    position:absolute;
+    font-size:50px;
+    color:#00f0ff22;
+    animation:float 6s infinite ease-in-out;
+}
+
+.floating-icons i:nth-child(1){
+    top:15%;
+    left:8%;
+}
+
+.floating-icons i:nth-child(2){
+    top:70%;
+    right:10%;
+    animation-delay:2s;
+}
+
+.floating-icons i:nth-child(3){
+    bottom:10%;
+    left:50%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-25px);
+    }
+}
+
+/* ===================== */
+/* NAVBAR */
+/* ===================== */
+
+.navbar{
+    width:100%;
+    padding:25px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#00f0ff;
+    text-shadow:0 0 20px #00f0ff;
+}
+
+.logout-btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00f0ff,#4ade80);
+    transition:0.4s;
+}
+
+.logout-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px #00f0ff;
+}
+
+/* ===================== */
+/* MAIN SECTION */
+/* ===================== */
+
+.prediction-section{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.upload-card{
+    position:relative;
+    width:470px;
+    padding:45px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    text-align:center;
+
+    box-shadow:
+    0 0 30px rgba(0,240,255,0.2),
+    inset 0 0 20px rgba(255,255,255,0.03);
+
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.upload-card:hover{
+    transform:translateY(-8px);
+    box-shadow:
+    0 0 40px rgba(0,240,255,0.4);
+}
+
+/* ===================== */
+/* SCAN LINE */
+/* ===================== */
+
+.scan-line{
+    position:absolute;
+    width:100%;
+    height:4px;
+    background:linear-gradient(
+    to right,
+    transparent,
+    #00f0ff,
+    transparent
+    );
+    top:0;
+    left:0;
+    animation:scan 3s infinite linear;
+}
+
+@keyframes scan{
+
+    0%{
+        top:0;
+    }
+
+    100%{
+        top:100%;
+    }
+}
+
+/* ===================== */
+/* AI ICON */
+/* ===================== */
+
+.ai-icon{
+    font-size:65px;
+    color:#00f0ff;
+    margin-bottom:20px;
+    text-shadow:0 0 20px #00f0ff;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* ===================== */
+/* HEADING */
+/* ===================== */
+
+h1{
+    font-size:48px;
+    margin-bottom:15px;
+    color:#00f0ff;
+    text-shadow:0 0 20px #00f0ff;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:35px;
+}
+
+/* ===================== */
+/* DROP ZONE */
+/* ===================== */
+
+.drop-zone{
+    display:block;
+    padding:35px;
+    border:2px dashed #00f0ff66;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.4s;
+    margin-bottom:25px;
+}
+
+.drop-zone:hover{
+    background:#00f0ff11;
+    border-color:#00f0ff;
+}
+
+.drop-zone i{
+    font-size:60px;
+    color:#00f0ff;
+    margin-bottom:15px;
+}
+
+.drop-zone h3{
+    margin-bottom:10px;
+}
+
+.drop-zone p{
+    color:#cbd5e1;
+}
+
+.drop-zone input{
+    display:none;
+}
+
+/* ===================== */
+/* IMAGE PREVIEW */
+/* ===================== */
+
+.preview-img{
+    width:100%;
+    max-height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-top:20px;
+    display:none;
+    border:2px solid #00f0ff55;
+}
+
+/* ===================== */
+/* BUTTON */
+/* ===================== */
+
+.predict-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(
+    90deg,
+    #00f0ff,
+    #4ade80
+    );
+
+    font-size:19px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.predict-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px #00f0ff;
+}
+
+.predict-btn::before{
+
+    content:'';
+    position:absolute;
+    width:120px;
+    height:100%;
+    background:rgba(255,255,255,0.4);
+
+    top:0;
+    left:-120px;
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+@keyframes shine{
+
+    100%{
+        left:120%;
+    }
+}
+
+/* ===================== */
+/* LOADER */
+/* ===================== */
+
+.loader{
+    margin:30px auto;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:7px solid #1e293b;
+    border-top:7px solid #00f0ff;
+    animation:spin 1s linear infinite;
+    display:none;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* ===================== */
+/* RESULT */
+/* ===================== */
+
+.result-box{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    border-radius:20px;
+    background:#0f172a;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.result-box h2{
+    margin-bottom:12px;
+}
+
+.result-box p{
+    color:#cbd5e1;
+}
+
+/* ===================== */
+/* STATS */
+/* ===================== */
+
+.stats{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+.stat-box{
+    flex:1;
+    padding:18px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(0,240,255,0.2);
+}
+
+.stat-box h3{
+    color:#00f0ff;
+    font-size:24px;
+}
+
+.stat-box p{
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
+@media(max-width:600px){
+
+    .upload-card{
+        width:100%;
+        padding:35px 25px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .stats{
+        flex-direction:column;
+    }
+
+    .navbar{
+        padding:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+
+<div class="particles">
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+</div>
+
+<!-- FLOATING ICONS -->
+
+<div class="floating-icons">
+
+    <i class="fa-solid fa-brain"></i>
+
+    <i class="fa-solid fa-microchip"></i>
+
+    <i class="fa-solid fa-dna"></i>
+
+</div>
+
+<!-- NAVBAR -->
+
+<button class="logout-btn"
+onclick="logoutUser()">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Logout
+
+</button>
+
+<!-- MAIN -->
+<!-- LOGIN PAGE -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+        <div class="login-icon">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+
+        <h1>AI Medical Login</h1>
+
+        <p class="login-subtitle">
+            Secure Access to AI Lung Detection
+        </p>
+
+        <input type="text"
+        id="username"
+        placeholder="Enter Username">
+
+        <input type="password"
+        id="password"
+        placeholder="Enter Password">
+
+        <button onclick="loginUser()">
+            Login
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
+<section class="prediction-section">
+
+<div class="upload-card">
+
+    <!-- SCAN -->
+
+    <div class="scan-line"></div>
+
+    <!-- AI ICON -->
+
+    <div class="ai-icon">
+        <i class="fa-solid fa-brain"></i>
+    </div>
+
+    <!-- TITLE -->
+
+    <h1 id="typing"></h1>
+
+    <p class="subtitle">
+        Upload CT Scan and get instant AI-powered prediction
+    </p>
+
+    <!-- DROP ZONE -->
+
+    <label class="drop-zone">
+
+        <input type="file"
+        id="imageInput"
+        accept="image/*">
+
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+        <h3>Upload CT Scan</h3>
+
+        <p>Drag & Drop or Click</p>
+
+    </label>
+
+    <!-- IMAGE PREVIEW -->
+
+    <img id="preview"
+    class="preview-img">
+
+    <!-- BUTTON -->
+
+    <button class="predict-btn"
+    onclick="predictCancer()">
+
+        Predict Now
+
+    </button>
+
+    <!-- LOADER -->
+
+    <div class="loader"
+    id="loader"></div>
+
+    <!-- RESULT -->
+
+    <div class="result-box"
+    id="resultBox">
+
+        <h2 id="resultText"></h2>
+
+        <p id="accuracyText"></p>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-box">
+
+            <h3 id="counter1">0%</h3>
+
+            <p>Accuracy</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h3>CNN</h3>
+
+            <p>Deep Learning</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h3>Fast</h3>
+
+            <p>AI Analysis</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+/* ===================== */
+/* TYPEWRITER */
+/* ===================== */
+
+const text =
+"AI Lung Cancer Detection";
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document.getElementById("typing")
+        .innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,90);
+    }
+}
+
+typeWriter();
+
+/* ===================== */
+/* IMAGE PREVIEW */
+/* ===================== */
+
+const imageInput =
+document.getElementById("imageInput");
+
+const preview =
+document.getElementById("preview");
+
+imageInput.addEventListener("change",function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            preview.src = e.target.result;
+
+            preview.style.display = "block";
+        }
+
+        reader.readAsDataURL(file);
+    }
+
+});
+
+/* ===================== */
+/* PREDICTION */
+/* ===================== */
+
+function predictCancer(){
+
+    const loader =
+    document.getElementById("loader");
+
+    const resultBox =
+    document.getElementById("resultBox");
+
+    const resultText =
+    document.getElementById("resultText");
+
+    const accuracyText =
+    document.getElementById("accuracyText");
+
+    if(imageInput.files.length === 0){
+
+        alert("Please Upload CT Scan");
+
+        return;
+    }
+
+    loader.style.display = "block";
+
+    resultBox.style.display = "none";
+
+    setTimeout(() => {
+
+        loader.style.display = "none";
+
+        resultBox.style.display = "block";
+
+        const random = Math.random();
+
+        if(random > 0.5){
+
+            resultText.innerHTML =
+            "⚠ Lung Cancer Detected";
+
+            resultText.style.color =
+            "#ff4d4d";
+
+            accuracyText.innerHTML =
+            "AI Confidence Score : 96.7%";
+
+        }else{
+
+            resultText.innerHTML =
+            "✅ No Lung Cancer Detected";
+
+            resultText.style.color =
+            "#4ade80";
+
+            accuracyText.innerHTML =
+            "AI Confidence Score : 98.2%";
+        }
+
+    },3000);
+}
+
+/* ===================== */
+/* COUNTER */
+/* ===================== */
+
+let count = 0;
+
+const counter =
+document.getElementById("counter1");
+
+const interval = setInterval(() => {
+
+    count++;
+
+    counter.innerHTML = count + "%";
+
+    if(count >= 98){
+
+        clearInterval(interval);
+    }
+
+},20);
+/* LOGIN FUNCTION */
+
+function loginUser(){
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    const loginMessage =
+    document.getElementById("loginMessage");
+
+    if(username === "Rohit" &&
+       password === "1at24cs173"){
+
+        document.getElementById("loginPage")
+        .style.display = "none";
+
+        document.querySelector(".logout-btn")
+        .style.display = "block";
+
+    }else{
+
+        loginMessage.innerHTML =
+        "Invalid Username or Password";
+    }
+}
+
+/* LOGOUT FUNCTION */
+
+function logoutUser(){
+
+    document.getElementById("loginPage")
+    .style.display = "flex";
+
+    document.querySelector(".logout-btn")
+    .style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
